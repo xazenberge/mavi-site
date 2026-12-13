@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Территория отдыха «МаВи» под Омском — баня на дровах, купольный дом, лес</title>
+<meta name="description" content="Баня на дровах 2 700 ₽ за 3 часа, купольный дом от 4 000 ₽ за сутки. 25 км от Омска, Усть-Заостровка. Гектар леса, мангальная зона, летом бассейн. Бронь: +7 993 790-35-53">
+<meta name="keywords" content="баня Омск, баня на дровах Омск, глэмпинг Омск, купольный дом, отдых на природе Омск, Усть-Заостровка, Черлакский тракт">
+<link rel="canonical" href="https://3553.ru/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Территория отдыха «МаВи» под Омском">
+<meta property="og:description" content="Баня на дровах, купольный дом, гектар леса. 25 км от Омска. Баня от 2 700 ₽ за 3 часа.">
+<meta property="og:image" content="https://3553.ru/foto-17.jpg">
+<meta property="og:url" content="https://3553.ru/">
+<style>
+  :root{
+    --forest:#2f4f3a;
+    --forest-dark:#22392b;
+    --sand:#f7f3ea;
+    --sand-2:#efe8d9;
+    --amber:#c9803a;
+    --amber-dark:#a8652a;
+    --ink:#241f1a;
+    --muted:#6b6156;
+    --white:#fffdf8;
+    --radius:16px;
+    --shadow:0 8px 28px rgba(36,31,26,.10);
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:var(--white); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+  /* ШАПКА */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--sand-2);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; height:64px}
+  .logo{font-weight:800; letter-spacing:.06em; font-size:18px; color:var(--forest)}
+  .logo span{color:var(--amber)}
+  .nav-links{display:flex; gap:22px; font-size:15px}
+  .nav-links a{text-decoration:none; color:var(--muted)}
+  .nav-links a:hover{color:var(--forest)}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--amber); color:#fff; text-decoration:none;
+    padding:10px 18px; border-radius:999px; font-weight:600; font-size:15px;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--amber-dark)}
+  @media(max-width:900px){ .nav-links{display:none} }
+
+  /* ГЛАВНЫЙ ЭКРАН */
+  .hero{position:relative; min-height:78vh; display:flex; align-items:flex-end; color:#fff; overflow:hidden}
+  .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,26,20,.25) 0%, rgba(20,26,20,.35) 45%, rgba(18,24,18,.86) 100%);
+  }
+  .hero-inner{position:relative; z-index:2; padding-top:64px; padding-bottom:56px; width:100%}
+  .hero h1{
+    font-size:clamp(28px,4.6vw,54px); line-height:1.12; margin:0 0 16px;
+    font-weight:800; letter-spacing:-.01em; max-width:20ch;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);
+  }
+  .hero p{font-size:clamp(16px,2vw,20px); margin:0 0 28px; max-width:52ch; color:#f1ece2}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:15px 26px; border-radius:999px; text-decoration:none; font-weight:700; font-size:16px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-main{background:var(--amber); color:#fff}
+  .btn-main:hover{background:var(--amber-dark)}
+  .btn-ghost{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.45)}
+  .btn-ghost:hover{background:rgba(255,255,255,.24)}
+
+  .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .badge{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28);
+    padding:8px 14px; border-radius:999px; font-size:14px;
+  }
+
+  /* СЕКЦИИ */
+  section{padding:76px 0}
+  section.alt{background:var(--sand)}
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:.14em; font-size:12px;
+    color:var(--amber); font-weight:700; margin:0 0 10px;
+  }
+  h2{font-size:clamp(24px,3.2vw,38px); line-height:1.2; margin:0 0 18px; font-weight:800; letter-spacing:-.01em}
+  .lead{font-size:18px; color:var(--muted); max-width:62ch; margin:0 0 36px}
+
+  .grid{display:grid; gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:900px){ .g3,.g2{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--white); border:1px solid var(--sand-2); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow);
+    display:flex; flex-direction:column;
+  }
+  .card img{height:230px; width:100%; object-fit:cover}
+  .card-body{padding:22px 22px 26px}
+  .card h3{margin:0 0 10px; font-size:20px; font-weight:750}
+  .card p{margin:0; color:var(--muted); font-size:15.5px}
+  .price-tag{margin-top:14px; font-weight:800; color:var(--forest); font-size:17px}
+
+  /* ЦЕНЫ */
+  .price-table{width:100%; border-collapse:collapse; background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+  .price-table th,.price-table td{padding:16px 18px; text-align:left; border-bottom:1px solid var(--sand-2); font-size:16px}
+  .price-table th{background:var(--forest); color:#fff; font-weight:700; font-size:15px}
+  .price-table td:last-child,.price-table th:last-child{text-align:right; white-space:nowrap}
+  .price-table tr:last-child td{border-bottom:none}
+  .price-table .note{font-size:14px; color:var(--muted)}
+  .table-scroll{overflow-x:auto}
+
+  /* ГАЛЕРЕЯ */
+  .gal{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  @media(max-width:900px){ .gal{grid-template-columns:repeat(2,1fr)} }
+  .gal img{
+    width:100%; height:210px; object-fit:cover; border-radius:12px;
+    transition:transform .25s ease; background:var(--sand-2);
+  }
+  .gal img:hover{transform:scale(1.02)}
+
+  /* ВОПРОСЫ */
+  details{
+    background:var(--white); border:1px solid var(--sand-2); border-radius:12px;
+    padding:18px 22px; margin-bottom:12px;
+  }
+  details summary{cursor:pointer; font-weight:700; font-size:17px; list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+"; float:right; color:var(--amber); font-weight:800}
+  details[open] summary::after{content:"–"}
+  details p{margin:14px 0 0; color:var(--muted)}
+
+  /* КОНТАКТЫ */
+  .contact-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:start}
+  @media(max-width:900px){ .contact-grid{grid-template-columns:1fr} }
+  .contact-list{list-style:none; padding:0; margin:0}
+  .contact-list li{padding:14px 0; border-bottom:1px solid var(--sand-2); display:flex; gap:14px; align-items:flex-start}
+  .contact-list li:last-child{border-bottom:none}
+  .contact-list .k{color:var(--muted); font-size:14px; min-width:104px}
+  .contact-list .v{font-weight:600}
+  .contact-list a{text-decoration:none; border-bottom:1px solid var(--sand-2)}
+  .contact-list a:hover{border-color:var(--amber)}
+
+  .cta-box{background:var(--forest); color:#fff; border-radius:var(--radius); padding:32px; box-shadow:var(--shadow)}
+  .cta-box h3{margin:0 0 12px; font-size:22px}
+  .cta-box p{color:#dfe7dd; margin:0 0 22px; font-size:15.5px}
+  .cta-box .btn-main{width:100%; margin-bottom:10px}
+  .cta-box .btn-ghost{width:100%; border-color:rgba(255,255,255,.4)}
+
+  footer{background:var(--forest-dark); color:#c9d5c6; padding:40px 0; font-size:14.5px}
+  footer a{color:#e8efe6; text-decoration:none}
+  .foot{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:center}
+
+  .anchor{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">МА<span>ВИ</span></div>
+    <nav class="nav-links">
+      <a href="#territoriya">Территория</a>
+      <a href="#dom">Купольный дом</a>
+      <a href="#banya">Баня</a>
+      <a href="#ceny">Цены</a>
+      <a href="#foto">Фото</a>
+      <a href="#voprosy">Вопросы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <a class="nav-cta" href="tel:+79937903553">+7 993 790-35-53</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="foto-17.jpg" alt="Купольный дом на закате на территории отдыха МаВи под Омском" fetchpriority="high">
+  <div class="wrap hero-inner">
+    <h1>Территория отдыха под Омском: баня на дровах, купольный дом, гектар леса</h1>
+    <p>25 км от города, Усть-Заостровка. Вы одни на территории: баня, мангальная зона, беседки. Приехали — напарились, посидели у огня, уехали отдохнувшими.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="tel:+79937903553">Позвонить и узнать даты</a>
+      <a class="btn btn-ghost" href="https://t.me/mavivam55" target="_blank" rel="noopener">Написать в Телеграм</a>
+    </div>
+    <div class="badges">
+      <span class="badge">Баня 3 часа — от 2 700 ₽</span>
+      <span class="badge">Дом на сутки — от 4 000 ₽</span>
+      <span class="badge">Круглосуточно</span>
+    </div>
+  </div>
+</div>
+
+<section id="territoriya" class="anchor">
+  <div class="wrap">
+    <p class="eyebrow">Что у нас есть</p>
+    <h2>Не база отдыха, а своя территория в лесу</h2>
+    <p class="lead">Гектар леса в 25 км от Омска по Черлакскому тракту. Рядом никого — только вы, деревья и огонь. Всё, что нужно для отдыха, уже на месте.</p>
+
+    <div class="grid g3">
+      <article class="card">
+        <img src="foto-06.jpg" alt="Купольный дом с панорамным окном на территории МаВи" loading="lazy">
+        <div class="card-body">
+          <h3>Купольный дом</h3>
+          <p>Большая кровать, своя ванная с душем, мини-кухня. Панорамное окно — утром лес прямо перед вами.</p>
+          <div class="price-tag">от 4 000 ₽ за сутки</div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="foto-03.jpg" alt="Баня на дровах внутри — полки и запас дров" loading="lazy">
+        <div class="card-body">
+          <h3>Баня на дровах</h3>
+          <p>Топим заранее — заходите сразу в жар. Комната отдыха, дрова наши, минимум 3 часа.</p>
+          <div class="price-tag">от 2 700 ₽ за 3 часа</div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="foto-05.jpg" alt="Беседка с гирляндами и мангальная зона вечером" loading="lazy">
+        <div class="card-body">
+          <h3>Беседки и мангал</h3>
+          <p>Две беседки с большими столами, мангальные зоны, костровая площадка. Свой шашлык и своя музыка — можно.</p>
+          <div class="price-tag">входит в отдых на территории</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="dom" class="alt anchor">
+  <div class="wrap">
+    <p class="eyebrow">Купольный дом</p>
+    <h2>Дом на двоих, где просыпаешься в лесу</h2>
+    <p class="lead">Геокупол с панорамным окном. Внутри — большая кровать, своя ванная с душем, мини-кухня, стол у окна. Соседей нет: территория ваша.</p>
+    <div class="grid g2">
+      <div class="card">
+        <img src="foto-07.jpg" alt="Интерьер купольного дома: кровать и панорамное окно" loading="lazy">
+        <div class="card-body">
+          <h3>Внутри</h3>
+          <p>Кровать с видом на лес, тёплый пол, свет, розетки. Тихо: не слышно дороги и соседей.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="foto-10.jpg" alt="Стол и стулья у панорамного окна в купольном доме" loading="lazy">
+        <div class="card-body">
+          <h3>Утро у окна</h3>
+          <p>Кофе с видом на берёзы. Летом — открытое окно и пение птиц, зимой — снег и тишина.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="banya" class="anchor">
+  <div class="wrap">
+    <p class="eyebrow">Баня</p>
+    <h2>Баня на дровах — главное, за чем к нам едут</h2>
+    <p class="lead">Настоящая парная на дровах, а не электрическая сауна. Топим заранее, чтобы вы зашли сразу в жар. Минимальный заход — 3 часа: успеваете попариться, остыть и посидеть за чаем.</p>
+    <div class="grid g2">
+      <div class="card">
+        <img src="foto-09.jpg" alt="Душевая и санузел рядом с баней" loading="lazy">
+        <div class="card-body">
+          <h3>Что входит</h3>
+          <p>Парная на дровах, комната отдыха, душ, дрова. Летом рядом бассейн под открытым небом.</p>
+          <div class="price-tag">2 700 ₽ будни · 3 300 ₽ выходные</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="foto-23.jpg" alt="Костёр и гирлянды на территории вечером" loading="lazy">
+        <div class="card-body">
+          <h3>После бани</h3>
+          <p>Мангал, костровая зона, гирлянды. Можно остаться на сутки в купольном доме — так делают чаще всего.</p>
+          <div class="price-tag">дом + баня 3 часа — 6 400 ₽</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ceny" class="alt anchor">
+  <div class="wrap">
+    <p class="eyebrow">Цены</p>
+    <h2>Сколько стоит</h2>
+    <p class="lead">Цены одинаковые везде: здесь, в объявлении и в разговоре. Ничего не меняется на месте.</p>
+    <div class="table-scroll">
+      <table class="price-table">
+        <thead>
+          <tr><th>Что</th><th>Будни</th><th>Выходные</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Баня на дровах, 3 часа <div class="note">минимум 3 часа</div></td><td>2 700 ₽</td><td>3 300 ₽</td></tr>
+          <tr><td>Купольный дом, сутки <div class="note">на двоих</div></td><td>4 000 ₽</td><td>6 000 ₽</td></tr>
+          <tr><td>Дом + баня 3 часа <div class="note">самый частый выбор</div></td><td>6 400 ₽</td><td>8 800 ₽</td></tr>
+          <tr><td>Компанией до 6 человек <div class="note">беседка с мангалом + баня 3 часа</div></td><td>4 500 ₽</td><td>5 500 ₽</td></tr>
+          <tr><td>Бассейн, час с человека <div class="note">летом</div></td><td>600 ₽</td><td>600 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead" style="margin-top:22px">Дополнительно: квадроцикл, стрельба из лука. Скажите дату и сколько вас человек — подтвердим, свободно ли.</p>
+  </div>
+</section>
+
+<section id="foto" class="anchor">
+  <div class="wrap">
+    <p class="eyebrow">Фотографии</p>
+    <h2>Как это выглядит</h2>
+    <p class="lead">Все фото сделаны у нас, без стоковых картинок.</p>
+    <div class="gal">
+      <img src="foto-04.jpg" alt="Купольный дом в высокой траве на закате" loading="lazy">
+      <img src="foto-13.jpg" alt="Купол на закате, вид с поля" loading="lazy">
+      <img src="foto-19.jpg" alt="Купольный дом днём в лесу" loading="lazy">
+      <img src="foto-20.jpg" alt="Интерьер купола с панорамным окном" loading="lazy">
+      <img src="foto-21.jpg" alt="Кровать в купольном доме" loading="lazy">
+      <img src="foto-14.jpg" alt="Спальное место в куполе при дневном свете" loading="lazy">
+      <img src="foto-08.jpg" alt="Мини-кухня и посуда в купольном доме" loading="lazy">
+      <img src="foto-11.jpg" alt="Стол и стулья внутри купола" loading="lazy">
+      <img src="foto-02.jpg" alt="Купола в утреннем тумане" loading="lazy">
+      <img src="foto-18.jpg" alt="Костровая зона с бревенчатыми креслами" loading="lazy">
+      <img src="foto-24.jpg" alt="Качели и площадка на территории" loading="lazy">
+      <img src="foto-22.jpg" alt="Вечер у костра на территории" loading="lazy">
+      <img src="foto-15.jpg" alt="Игры на лугу на территории отдыха" loading="lazy">
+      <img src="foto-12.jpg" alt="Гости в летнем бассейне" loading="lazy">
+      <img src="foto-25.jpg" alt="Отдых в бассейне летом" loading="lazy">
+      <img src="foto-27.jpg" alt="Гирлянды на вечернем небе" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="voprosy" class="alt anchor">
+  <div class="wrap">
+    <p class="eyebrow">Вопросы</p>
+    <h2>Частые вопросы</h2>
+    <details>
+      <summary>Можно приехать без ночёвки?</summary>
+      <p>Да, и так приезжает большинство. Баня на 3 часа с мангальной зоной — приехали днём, вечером дома.</p>
+    </details>
+    <details>
+      <summary>Сколько человек можно привезти?</summary>
+      <p>Компанию до 6 человек. Дом рассчитан на двоих.</p>
+    </details>
+    <details>
+      <summary>Можно с собакой?</summary>
+      <p>В дом с животными не пускаем — правило для всех. Но можно приехать днём: баня и беседка с мангалом, без ночёвки.</p>
+    </details>
+    <details>
+      <summary>Есть ли парковка?</summary>
+      <p>Да, на территории. Машина стоит рядом, никуда идти не нужно.</p>
+    </details>
+    <details>
+      <summary>Что взять с собой?</summary>
+      <p>Продукты, напитки и хорошее настроение. Дрова, мангал, посуда и банные принадлежности у нас.</p>
+    </details>
+    <details>
+      <summary>Как забронировать?</summary>
+      <p>Позвоните по номеру +7 993 790-35-53 или напишите в Телеграм. Скажите дату и сколько вас человек — подтвердим, свободно ли.</p>
+    </details>
+  </div>
+</section>
+
+<section id="kontakty" class="anchor">
+  <div class="wrap">
+    <p class="eyebrow">Контакты</p>
+    <h2>Как добраться и как связаться</h2>
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <li><span class="k">Адрес</span><span class="v">Омская область, с. Усть-Заостровка, 4-я Полевая ул., 12<br><span style="color:var(--muted);font-weight:400">25 км от Омска по Черлакскому тракту</span></span></li>
+        <li><span class="k">Телефон</span><span class="v"><a href="tel:+79937903553">+7 993 790-35-53</a></span></li>
+        <li><span class="k">Телеграм</span><span class="v"><a href="https://t.me/mavivam55" target="_blank" rel="noopener">@mavivam55</a></span></li>
+        <li><span class="k">ВКонтакте</span><span class="v"><a href="https://vk.ru/mavi2121" target="_blank" rel="noopener">Сообщество «МаВи»</a></span></li>
+        <li><span class="k">2ГИС</span><span class="v"><a href="https://2gis.ru/omsk/firm/70000001083381101" target="_blank" rel="noopener">Карточка и все фото</a></span></li>
+        <li><span class="k">Время</span><span class="v">Круглосуточно, по договорённости</span></li>
+      </ul>
+      <div class="cta-box">
+        <h3>Хотите узнать свободные даты?</h3>
+        <p>Позвоните или напишите — ответим и подтвердим, свободно ли на ваши числа.</p>
+        <a class="btn btn-main" href="tel:+79937903553">Позвонить</a>
+        <a class="btn btn-ghost" href="https://t.me/mavivam55" target="_blank" rel="noopener">Написать в Телеграм</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year">2026</span> МаВи — территория отдыха, Омск</div>
+    <div>
+      <a href="tel:+79937903553">+7 993 790-35-53</a> ·
+      <a href="https://t.me/mavivam55" target="_blank" rel="noopener">Телеграм</a> ·
+      <a href="https://vk.ru/mavi2121" target="_blank" rel="noopener">ВКонтакте</a>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "МаВи — территория отдыха",
+  "description": "Территория отдыха в 25 км от Омска: баня на дровах, купольный дом, мангальная зона, гектар леса.",
+  "url": "https://3553.ru/",
+  "image": "https://3553.ru/foto-17.jpg",
+  "telephone": "+7-993-790-35-53",
+  "priceRange": "2700-8800 RUB",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "4-я Полевая ул., 12",
+    "addressLocality": "с. Усть-Заостровка",
+    "addressRegion": "Омская область",
+    "addressCountry": "RU"
+  },
+  "amenityFeature": [
+    {"@type":"LocationFeatureSpecification","name":"Баня на дровах","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Мангальная зона","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Парковка","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Бассейн","value":true}
+  ],
+  "sameAs": [
+    "https://vk.ru/mavi2121",
+    "https://t.me/mavivam55"
+  ]
+}
+</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
