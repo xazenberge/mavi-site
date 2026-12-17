@@ -64,7 +64,7 @@
   var start=null, end=null, guests=2;
   var els = {
     months:$('#mvcalMonths'), prev:$('#mvcalPrev'), next:$('#mvcalNext'),
-    startEl:$('#mvcalStart'), endEl:$('#mvcalEnd'), nightsEl:$('#mvcalNights'), totalEl:$('#mvcalTotal'),
+    startEl:$('#mvcalStart'), endEl:$('#mvcalEnd'),
     format:$('#mvcalFormat'), minus:$('#mvcalMinus'), plus:$('#mvcalPlus'), guestsEl:$('#mvcalGuests'),
     name:$('#mvcalName'), phone:$('#mvcalPhone'), contact:$('#mvcalContact'), submit:$('#mvcalSubmit'), hint:$('#mvcalHint'),
     busyNote:$('#mvcalBusyNote')
@@ -112,13 +112,10 @@
     els.startEl.textContent=start?fmtFull(start):'выберите дату';
     els.endEl.textContent=end?fmtFull(end):'выберите дату';
     var nights=nightsCount(), fmt=els.format?els.format.value:'dome-night';
-    els.nightsEl.textContent=nights>0?(nights+' '+(nights===1?'ночь':(nights<5?'ночи':'ночей'))):'—';
     if(nights>0 && fmt==='dome-night'){
       var calc=stayCalc(start,end);
-      els.totalEl.textContent=fmtMoney(calc.total);
       if(!message && calc.discount>0) message='Вторая ночь дешевле — скидка '+fmtMoney(calc.discount)+'.';
-    } else if(nights>0){ els.totalEl.textContent='уточним'; }
-    else { els.totalEl.textContent=(fmt==='camping'?'от 500 ₽':'—'); }
+    }
     if(els.hint) els.hint.textContent=message||'';
   }
   function updGuests(){ els.guestsEl.textContent=guests+' '+(guests===1?'гость':(guests<5?'гостя':'гостей')); }
@@ -178,7 +175,7 @@
     lines.push('Даты: '+(start?fmtFull(start):'не выбраны')+(end?' — '+fmtFull(end):''));
     if(start&&end) lines.push('Ночей: '+nightsCount());
     lines.push('Гостей: '+guests);
-    if(els.totalEl.textContent!=='—'&&els.totalEl.textContent!=='уточним') lines.push('Предварительная стоимость: '+els.totalEl.textContent);
+    if(start&&end&&els.format&&els.format.value==='dome-night') lines.push('Предварительная стоимость: '+fmtMoney(stayCalc(start,end).total));
     var name=els.name.value.trim(); if(name) lines.push('Меня зовут: '+name);
     var phone=els.phone.value.trim(); if(phone) lines.push('Телефон: '+phone);
     lines.push('Как удобно связаться: '+contactInfo().label);
@@ -219,7 +216,7 @@
       dates:fmtFull(start)+' — '+fmtFull(end),
       nights:String(nights),
       guests:String(guests),
-      total:(els.totalEl.textContent&&els.totalEl.textContent!=='—'&&els.totalEl.textContent!=='уточним')?els.totalEl.textContent:'',
+      total:(start&&end&&els.format.value==='dome-night')?fmtMoney(stayCalc(start,end).total):'',
       checkin:keyOf(start),
       checkout:keyOf(end),
       unit:'dome',
