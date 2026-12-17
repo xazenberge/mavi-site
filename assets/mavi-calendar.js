@@ -6,6 +6,7 @@
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var PULT = (root.getAttribute('data-pult') || 'https://mavi-pult.tailc00853.ts.net').replace(/\/+$/, '');
   var TELEGRAM_BOT = 'https://t.me/MaViVaM_bot';
+  var MAX_CHAT = 'https://max.ru/join/NVtofyQAPu3kRfwmH_9f9smuQFJgvzJGZ2PglZ9RyG0';
   var MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   var MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   var WEEKDAYS = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
@@ -65,7 +66,7 @@
     months:$('#mvcalMonths'), prev:$('#mvcalPrev'), next:$('#mvcalNext'),
     startEl:$('#mvcalStart'), endEl:$('#mvcalEnd'), nightsEl:$('#mvcalNights'), totalEl:$('#mvcalTotal'),
     format:$('#mvcalFormat'), minus:$('#mvcalMinus'), plus:$('#mvcalPlus'), guestsEl:$('#mvcalGuests'),
-    name:$('#mvcalName'), phone:$('#mvcalPhone'), submit:$('#mvcalSubmit'), hint:$('#mvcalHint'),
+    name:$('#mvcalName'), phone:$('#mvcalPhone'), contact:$('#mvcalContact'), submit:$('#mvcalSubmit'), hint:$('#mvcalHint'),
     busyNote:$('#mvcalBusyNote')
   };
   function renderMonth(base,node){
@@ -164,6 +165,12 @@
         renderCalendar();
       });
   }
+  function contactInfo(){
+    var sel=els.contact;
+    var value=sel?sel.value:'telegram';
+    var label=(sel&&sel.options[sel.selectedIndex])?sel.options[sel.selectedIndex].text:'Telegram';
+    return {value:value,label:label};
+  }
   function buildMessage(){
     var opt=els.format.options[els.format.selectedIndex];
     var lines=['Здравствуйте! Хочу забронировать отдых в МаВи.',''];
@@ -174,6 +181,7 @@
     if(els.totalEl.textContent!=='—'&&els.totalEl.textContent!=='уточним') lines.push('Предварительная стоимость: '+els.totalEl.textContent);
     var name=els.name.value.trim(); if(name) lines.push('Меня зовут: '+name);
     var phone=els.phone.value.trim(); if(phone) lines.push('Телефон: '+phone);
+    lines.push('Как удобно связаться: '+contactInfo().label);
     return lines.join('\n');
   }
   function postToPult(payload){
@@ -199,10 +207,13 @@
     var opt=els.format.options[els.format.selectedIndex];
     var nights=nightsCount();
     var msg=buildMessage();
+    var contact=contactInfo();
     var payload={
       kind:'booking',
       name:els.name.value.trim()||'Гость с сайта',
       phone:phone,
+      contactMethod:contact.value,
+      contactLabel:contact.label,
       format:els.format.value,
       formatLabel:opt?opt.text:'',
       dates:fmtFull(start)+' — '+fmtFull(end),
@@ -215,8 +226,15 @@
       page:location.href
     };
     postToPult(payload);
-    window.open(TELEGRAM_BOT+'?text='+encodeURIComponent(msg),'_blank','noopener');
-    updateSummary('Заявка отправлена. Открыли Телеграм — нажмите «Отправить» в чате, чтобы мы получили её быстрее.');
+    if(contact.value==='telegram'){
+      window.open(TELEGRAM_BOT+'?text='+encodeURIComponent(msg),'_blank','noopener');
+      updateSummary('Заявка отправлена. Открыли Telegram — нажмите «Отправить» в чате, чтобы мы получили её быстрее.');
+    } else if(contact.value==='max'){
+      window.open(MAX_CHAT,'_blank','noopener');
+      updateSummary('Заявка отправлена. Открыли MAX — отправьте нам свой номер в чате «МаВи — гости», чтобы мы продолжили переписку.');
+    } else {
+      updateSummary('Заявка отправлена. Мы перезвоним вам на указанный номер.');
+    }
   });
 
   updGuests();
