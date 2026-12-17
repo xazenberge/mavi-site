@@ -171,6 +171,7 @@
 
   .anchor{scroll-margin-top:80px}
 </style>
+<link rel="stylesheet" href="assets/mavi-calendar.css">
 </head>
 <body>
 
@@ -182,6 +183,7 @@
       <a href="kupol.html">Купольный дом</a>
       <a href="banya.html">Баня</a>
       <a href="den-na-territorii.html">День на территории</a>
+      <a href="#mavi-calendar">Бронирование</a>
       <a href="#ceny">Цены</a>
       <a href="#foto">Фото</a>
       <a href="#voprosy">Вопросы</a>
@@ -313,6 +315,64 @@
       </table>
     </div>
     <p class="lead" style="margin-top:22px">Дополнительно: квадроцикл, стрельба из лука. Скажите дату и сколько вас человек — подтвердим, свободно ли.</p>
+  </div>
+</section>
+
+<section class="mvcal" id="mavi-calendar" data-pult="https://mavi-pult.tailc00853.ts.net">
+  <div class="mvcal-wrap">
+    <h2>Выбери <span>даты</span></h2>
+    <p class="mvcal-lead">Календарь показывает цены купольного дома за сутки и занятые даты. Свободные даты подтверждаем в Телеграме или по телефону в течение дня.</p>
+    <div class="mvcal-layout">
+      <div class="mvcal-box">
+        <div class="mvcal-top">
+          <h3>Календарь</h3>
+          <div class="mvcal-nav">
+            <button type="button" id="mvcalPrev" aria-label="Предыдущий месяц">←</button>
+            <button type="button" id="mvcalNext" aria-label="Следующий месяц">→</button>
+          </div>
+        </div>
+        <div class="mvcal-months" id="mvcalMonths"></div>
+        <div class="mvcal-legend">
+          <span><i style="background:#2f4f3a"></i>выбранные даты</span>
+          <span><i style="background:#e3ddcf"></i>в диапазоне</span>
+          <span><i style="background:repeating-linear-gradient(135deg,rgba(201,128,58,.45) 0 3px,transparent 3px 6px)"></i>уже занято</span>
+        </div>
+        <p class="mvcal-note" id="mvcalBusyNote"></p>
+        <p class="mvcal-note"><strong>Праздничные даты:</strong> 18–23.12 — 10 000 ₽/сутки, 24–28.12 — 12 000 ₽, 29.12–3.01 — 15 000 ₽, 4–7.01 — 12 000 ₽, 8–10.01 — 9 000 ₽, 23.02.2027 — 12 000 ₽, 08.03.2027 — 12 000 ₽. Вторая ночь дешевле: на Новый год на 1 000 ₽, в остальные праздничные даты на 500 ₽.</p>
+        <p class="mvcal-note">Цены за сутки купольного дома: зимой пятница и суббота — 8 000 ₽, остальные дни — 5 000 ₽; с мая по сентябрь — 7 000 и 4 000 ₽.</p>
+      </div>
+      <aside class="mvcal-box mvcal-sum">
+        <h3>Ваша заявка</h3>
+        <p class="mvcal-sub">Выберите даты слева — отправим заявку администратору и откроем Телеграм.</p>
+        <label class="mvcal-field">Что бронируем
+          <select id="mvcalFormat">
+            <option value="dome-night">Купольный дом на сутки</option>
+            <option value="dome-day">Дом днём, без ночёвки</option>
+            <option value="banya">Баня на дровах</option>
+            <option value="camping">Палатки (летом)</option>
+            <option value="other">Беседка, день на территории или другое</option>
+          </select>
+        </label>
+        <div class="mvcal-dates">
+          <div class="mvcal-date"><span>Заезд</span><b id="mvcalStart">выберите дату</b></div>
+          <div class="mvcal-date"><span>Выезд</span><b id="mvcalEnd">выберите дату</b></div>
+        </div>
+        <div class="mvcal-field">Сколько гостей
+          <div class="mvcal-guests"><button type="button" id="mvcalMinus" aria-label="Меньше гостей">−</button><b id="mvcalGuests">2 гостя</b><button type="button" id="mvcalPlus" aria-label="Больше гостей">+</button></div>
+        </div>
+        <label class="mvcal-field">Ваше имя
+          <input id="mvcalName" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+        </label>
+        <label class="mvcal-field">Телефон
+          <input id="mvcalPhone" type="tel" placeholder="+7 999 000-00-00" autocomplete="tel" required>
+        </label>
+        <div class="mvcal-total"><span>Ночей: <b id="mvcalNights">—</b></span><b id="mvcalTotal">—</b></div>
+        <button class="mvcal-btn" id="mvcalSubmit" type="button">Отправить заявку →</button>
+        <a class="mvcal-phone" href="tel:+79937903553">или позвоните: +7 993 790-35-53</a>
+        <p class="mvcal-hint" id="mvcalHint"></p>
+        <p class="mvcal-small">Заезд после 16:00, выезд до 13:00; время можно согласовать. Залог 5 000 ₽, возвратный после уборки дома.</p>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -496,5 +556,6 @@
 }
 </script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="assets/mavi-calendar.js"></script>
 </body>
 </html>
