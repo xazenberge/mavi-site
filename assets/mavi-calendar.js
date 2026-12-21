@@ -50,14 +50,17 @@
   setRange('2026-12-29','2027-01-03',15000);
   setRange('2027-01-04','2027-01-07',12000);
   setRange('2027-01-08','2027-01-10',9000);
-  setRange('2027-02-23','2027-02-23',12000);
-  setRange('2027-03-08','2027-03-08',12000);
+  setRange('2027-02-23','2027-02-23',10000);
+  setRange('2027-03-08','2027-03-08',10000);
+  // 9 марта 2027 — выходной день: дом 8 000 ₽
+  var WEEKEND_LIKE = {'2027-03-09': 1};
   function isSummer(d){ var m=d.getMonth(); return m>=4&&m<=8; }
   function isHoliday(d){ return PRICE_OVERRIDES.has(keyOf(d)); }
   function isNewYear(d){ var k=keyOf(d); return k>='2026-12-29'&&k<='2027-01-03'; }
   function nightPrice(d){
     var k=keyOf(d);
     if(PRICE_OVERRIDES.has(k)) return PRICE_OVERRIDES.get(k);
+    if(WEEKEND_LIKE[k]) return 8000;
     var wd=d.getDay(), weekend=(wd===5||wd===6);
     if(isSummer(d)) return weekend?7000:4000;
     return weekend?8000:5000;
