@@ -17,6 +17,29 @@
   function sameDay(a,b){ return a&&b&&keyOf(a)===keyOf(b); }
   function fmtFull(d){ return d.getDate()+' '+MONTHS_GEN[d.getMonth()]+' '+d.getFullYear(); }
   function fmtMoney(n){ return Number(n).toLocaleString('ru-RU')+' ₽'; }
+  function phoneDigits(raw){
+    var d=String(raw||'').replace(/\D/g,'');
+    if(d.length===10 && d.charAt(0)==='9') d='7'+d;
+    if(d.length===11 && d.charAt(0)==='8') d='7'+d.slice(1);
+    return d;
+  }
+  function formatRuPhone(raw){
+    var d=String(raw||'').replace(/\D/g,'');
+    if(!d) return '';
+    if(d.charAt(0)==='8') d='7'+d.slice(1);
+    if(d.charAt(0)==='9') d='7'+d;
+    if(d.charAt(0)!=='7') return '+'+d.slice(0,15);
+    var r='+7';
+    if(d.length>1) r+=' '+d.slice(1,4);
+    if(d.length>4) r+=' '+d.slice(4,7);
+    if(d.length>7) r+='-'+d.slice(7,9);
+    if(d.length>9) r+='-'+d.slice(9,11);
+    return r;
+  }
+  function validRuPhone(raw){
+    var d=phoneDigits(raw);
+    return d.length===11 && d.charAt(0)==='7';
+  }
 
   var today = new Date(); today.setHours(0,0,0,0);
   var BUSY = [];
@@ -120,6 +143,14 @@
   }
   function updGuests(){ els.guestsEl.textContent=guests+' '+(guests===1?'гость':(guests<5?'гостя':'гостей')); }
 
+  if(els.phone){
+    els.phone.setAttribute('placeholder','+7 900 000-00-00');
+    els.phone.addEventListener('input',function(){
+      var v=formatRuPhone(els.phone.value);
+      if(els.phone.value!==v) els.phone.value=v;
+    });
+  }
+
   root.addEventListener('click',function(e){
     var cell=e.target.closest('.mvcal-day');
     if(!cell||cell.disabled||cell.classList.contains('empty')) return;
@@ -210,12 +241,13 @@
       return;
     }
     var phone=els.phone.value.trim();
-    var digits=phone.replace(/\D/g,'');
-    if(digits.length<10||digits.length>15){
-      updateSummary('Укажите телефон для связи — например, +7 999 000-00-00.');
+    var digits=phoneDigits(phone);
+    if(!validRuPhone(phone)){
+      updateSummary('Укажите телефон правильно: +7 900 000-00-00 (номер с 8 автоматически станет +7).');
       els.phone.focus();
       return;
     }
+    phone='+'+digits;
     var opt=els.format.options[els.format.selectedIndex];
     var nights=nightsCount();
     var msg=buildMessage();
