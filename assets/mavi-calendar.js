@@ -19,16 +19,17 @@
   function fmtMoney(n){ return Number(n).toLocaleString('ru-RU')+' ₽'; }
   function phoneDigits(raw){
     var d=String(raw||'').replace(/\D/g,'');
-    if(d.length===10 && d.charAt(0)==='9') d='7'+d;
-    if(d.length===11 && d.charAt(0)==='8') d='7'+d.slice(1);
+    if(d.length===10) d='7'+d;
+    else if(d.length===11 && d.charAt(0)==='8') d='7'+d.slice(1);
     return d;
   }
   function formatRuPhone(raw){
     var d=String(raw||'').replace(/\D/g,'');
     if(!d) return '';
-    if(d.charAt(0)==='8') d='7'+d.slice(1);
-    if(d.charAt(0)==='9') d='7'+d;
-    if(d.charAt(0)!=='7') return '+'+d.slice(0,15);
+    if(d.length===11 && d.charAt(0)==='8') d='7'+d.slice(1);
+    if(d.length===10) d='7'+d;
+    if(d.charAt(0)!=='7') return '+'+d.slice(0,12);
+    if(d.length>11) return '+'+d.slice(0,12);
     var r='+7';
     if(d.length>1) r+=' '+d.slice(1,4);
     if(d.length>4) r+=' '+d.slice(4,7);
@@ -38,7 +39,7 @@
   }
   function validRuPhone(raw){
     var d=phoneDigits(raw);
-    return d.length===11 && d.charAt(0)==='7';
+    return (d.length===11 || d.length===12) && d.charAt(0)==='7';
   }
 
   var today = new Date(); today.setHours(0,0,0,0);
