@@ -181,12 +181,27 @@
     lines.push('Как удобно связаться: '+contactInfo().label);
     return lines.join('\n');
   }
+  function postOnce(payload){
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+    return fetch(PULT+'/api/site-booking',{
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload),
+      keepalive:true, signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      if(timer) clearTimeout(timer);
+      return r.json().then(function(j){
+        if(!r.ok || !j || !j.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
+        return j;
+      });
+    }).catch(function(e){ if(timer) clearTimeout(timer); throw e; });
+  }
   function postToPult(payload){
-    try{
-      fetch(PULT+'/api/site-booking',{
-        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), keepalive:true
-      }).catch(function(){});
-    }catch(e){}
+    return postOnce(payload).catch(function(){
+      return new Promise(function(res){ setTimeout(res, 1200); }).then(function(){ return postOnce(payload); });
+    });
+  }
+  function openTelegramFallback(msg){
+    try { window.open(TELEGRAM_BOT+'?text='+encodeURIComponent(msg),'_blank','noopener'); } catch(e){}
   }
   els.submit.addEventListener('click',function(){
     if(!start||!end){
@@ -222,16 +237,30 @@
       unit:'dome',
       page:location.href
     };
-    postToPult(payload);
-    if(contact.value==='telegram'){
-      window.open(TELEGRAM_BOT+'?text='+encodeURIComponent(msg),'_blank','noopener');
-      updateSummary('Заявка отправлена. Открыли Telegram — нажмите «Отправить» в чате, чтобы мы получили её быстрее.');
-    } else if(contact.value==='max'){
-      window.open(MAX_CHAT,'_blank','noopener');
-      updateSummary('Заявка отправлена. Открыли MAX — отправьте нам свой номер в чате «МаВи — гости», чтобы мы продолжили переписку.');
-    } else {
-      updateSummary('Заявка отправлена. Мы перезвоним вам на указанный номер.');
-    }
+    if(els.submit.disabled) return;
+    els.submit.disabled = true;
+    updateSummary('Отправляем заявку…');
+    postToPult(payload).then(function(){
+      els.submit.disabled = false;
+      if(contact.value==='telegram'){
+        updateSummary('Заявка отправлена. Администратор МаВи свяжется с вами в Telegram.');
+      } else if(contact.value==='max'){
+        updateSummary('Заявка отправлена. Администратор МаВи свяжется с вами в MAX.');
+      } else {
+        updateSummary('Заявка отправлена. Мы перезвоним вам на указанный номер.');
+      }
+    }).catch(function(){
+      els.submit.disabled = false;
+      if(contact.value==='telegram'){
+        openTelegramFallback(msg);
+        updateSummary('Не удалось передать заявку автоматически — открыли Telegram, нажмите «Отправить» в чате.');
+      } else if(contact.value==='max'){
+        window.open(MAX_CHAT,'_blank','noopener');
+        updateSummary('Не удалось передать заявку автоматически — открыли MAX, отправьте нам свой номер в чате «МаВи — гости».');
+      } else {
+        updateSummary('Не удалось передать заявку автоматически. Позвоните: +7 993 790-35-53 — примем заявку по телефону.');
+      }
+    });
   });
 
   updGuests();
