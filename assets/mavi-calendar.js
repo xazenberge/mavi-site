@@ -145,6 +145,21 @@
     }
     if(els.hint) els.hint.textContent=message||'';
   }
+  function showBookingAccepted(contact){
+    var box=document.getElementById('mvcalSuccess');
+    var how=document.getElementById('mvcalSuccessHow');
+    var via='Администратор МаВи свяжется с вами в ближайшее время.';
+    if(contact==='telegram') via='Свяжемся с вами в Telegram.';
+    else if(contact==='max') via='Свяжемся с вами в MAX.';
+    else if(contact==='call') via='Перезвоним на указанный номер.';
+    if(how) how.textContent=via;
+    if(box){
+      box.hidden=false;
+      box.classList.add('is-on');
+      box.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    updateSummary('');
+  }
   function updGuests(){ els.guestsEl.textContent=guests+' '+(guests===1?'гость':(guests<5?'гостя':'гостей')); }
 
   if(els.phone){
@@ -278,13 +293,7 @@
     updateSummary('Отправляем заявку…');
     postToPult(payload).then(function(){
       els.submit.disabled = false;
-      if(contact.value==='telegram'){
-        updateSummary('Заявка отправлена. Администратор МаВи свяжется с вами в Telegram.');
-      } else if(contact.value==='max'){
-        updateSummary('Заявка отправлена. Администратор МаВи свяжется с вами в MAX.');
-      } else {
-        updateSummary('Заявка отправлена. Мы перезвоним вам на указанный номер.');
-      }
+      showBookingAccepted(contact.value);
     }).catch(function(){
       els.submit.disabled = false;
       if(contact.value==='telegram'){
